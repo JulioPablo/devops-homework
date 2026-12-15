@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-config_file="service.conf"
+config_file="$(dirname -- "${BASH_SOURCE[0]}")/service.conf"
 
 if [[ ! -f "$config_file" ]]; then
     printf 'Error: configuration file not found: %s\n' "$config_file" >&2
