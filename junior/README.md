@@ -58,3 +58,9 @@ and pull request triggers, and ensure a script failure fails the workflow.
 
 Stop after approximately one hour. If anything remains unresolved, submit
 your progress, what you tried, and what you would investigate next.
+
+## Findings
+
+- **Random data.** From `junior/`, `bash task-1-script/random-data.sh` failed at the first `echo`. Fixed the typos and let OpenSSL encode the bytes before Bash stores them. The 16 Base64 characters decoded to 10 bytes, and the script reported 26 combined.
+- **Config.** `service.conf` was only found from the script’s folder, and its first line had a Windows line ending. The script now looks beside itself, and that line uses LF (macOS/Linux). Output matched both expected lines from the repo root and a temp directory. Without the config, it printed the missing path and exited with 1.
+- **Workflow.** Actions couldn’t find `checkout@v9`, and both script paths pointed to missing files. Switched to `v7` and fixed the paths. Both steps and `actionlint .github/workflows/check-scripts.yml` passed locally.
